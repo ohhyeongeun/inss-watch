@@ -150,7 +150,8 @@
       },
       "sources": [
         "inpr",
-        "inpr-zh"
+        "inpr-zh",
+        "inpr-views"
       ]
     },
     "faps": {
@@ -339,7 +340,8 @@
         "cicir-reports",
         "cicir-liyan",
         "cicir-maxue",
-        "cicir-liyan-tech"
+        "cicir-liyan-tech",
+        "cicir-journal"
       ]
     },
     "kdia": {
@@ -867,6 +869,19 @@
       "label": "中美聚焦 외부 기고 · 李艳",
       "url": "https://cn.chinausfocus.com/author/21045/%E6%9D%8E%E8%89%B3-li-yan%2C.html",
       "author": "李艳"
+    },
+    "inpr-views": {
+      "organization": "inpr",
+      "kind": "edition",
+      "label": "臺灣觀點 · 기고문",
+      "url": "https://www.inpr.org.tw/perspectives?lang=zh-tw",
+      "fallback": "https://news.google.com/rss/search?q=site%3Ainpr.org.tw%2FperspectiveDetail&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
+    },
+    "cicir-journal": {
+      "organization": "cicir",
+      "kind": "edition",
+      "label": "现代国际关系 · 호별 목차",
+      "url": "https://ncpssd.org/journal/details.aspx?gch=81437X&langType=1"
     }
   }
 }

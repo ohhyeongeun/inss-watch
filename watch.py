@@ -20,6 +20,7 @@ import requests
 import feedparser
 
 from chinese import columns, indexed
+from editions import sync_index
 from partners import latest_issue, publications
 
 CAT = json.loads(Path(__file__).with_name("catalog.json").read_text(encoding="utf8"))
@@ -131,6 +132,8 @@ def connect(path):
 
 
 def refresh(db, keys):
+    known = {row[0] for row in db.execute(
+        "SELECT DISTINCT substr(title,2,7) FROM articles WHERE source='cicir-journal'")}
     groups = {}
     for key in keys:
         groups.setdefault(urlsplit(SOURCES[key]["url"]).hostname, []).append(key)
@@ -140,7 +143,10 @@ def refresh(db, keys):
         for i, key in enumerate(group):
             if i:
                 time.sleep(1.2)
-            results.append(fetch(key))
+            if SOURCES[key]["kind"] == "edition":
+                results.append(sync_index(key, SOURCES[key], download, known))
+            else:
+                results.append(fetch(key))
         return results
 
     success = 0
@@ -149,6 +155,19 @@ def refresh(db, keys):
             for key, rows, error in results:
                 now = datetime.now(timezone.utc).isoformat()
                 with db:
+                    if key == "cicir-journal":
+                        db.executemany("""UPDATE OR IGNORE articles SET url=?
+                            WHERE source='cicir-journal' AND substr(title,1,14)=?""",
+                            [(url, title[:14]) for _, url, title, _, _ in rows])
+                    if key == "inpr-views":
+                        # Replace provisional RSS links when the official URL becomes available.
+                        db.executemany("""DELETE FROM articles WHERE source='inpr-views'
+                            AND url LIKE 'https://news.google.com/%' AND title=?""",
+                            [(title,) for _, url, title, _, _ in rows if url.startswith("https://www.inpr.org.tw/")])
+                        if error:
+                            rows = [r for r in rows if not db.execute(
+                                """SELECT 1 FROM articles WHERE source=? AND (url=? OR title=?)""",
+                                r[:3]).fetchone()]
                     # The news index may rotate its redirect URL between syncs.
                     if SOURCES[key]["kind"] == "zh_index":
                         db.executemany("""UPDATE OR IGNORE articles SET url=?
@@ -161,7 +180,7 @@ def refresh(db, keys):
                     db.execute("INSERT OR REPLACE INTO status VALUES(?,?,?,?)",
                                (key, now, len(rows), error))
                 print(key, error or len(rows), flush=True)
-                success += bool(rows)
+                success += bool(rows) and not error
     return success
 
 
@@ -175,18 +194,35 @@ def select_keys(source):
     raise ValueError("Unknown source")
 
 
-def query(db, source="", q="", limit=30, offset=0, sort="published"):
+def query(db, source="", q="", limit=30, offset=0, sort="published", issue=""):
+    if issue:
+        if source not in ("", None, "cicir", "cicir-journal") or not re.fullmatch(r"20[0-9]{2}-(0[1-9]|1[0-2])", issue):
+            raise ValueError("Expected CICIR issue YYYY-NN")
+        source = "cicir-journal"
     keys = select_keys(source)
     if not 1 <= limit <= 500 or offset < 0:
         raise ValueError("limit 1..500, offset >= 0")
     db.create_function("matches", 1, lambda s: q.casefold() in s.casefold())
     if sort not in ("published", "seen"):
         raise ValueError("Unknown sort")
-    order = "published DESC, first_seen DESC" if sort == "published" else "first_seen DESC"
+    order = "first_seen DESC"
+    if sort == "published":
+        order = "published DESC, CASE WHEN source='cicir-journal' THEN substr(title,2,7) END DESC, " + (
+            "CASE WHEN source='cicir-journal' THEN title END, first_seen DESC")
     marks = ",".join("?" for _ in keys)
-    sql = f"""SELECT * FROM articles WHERE source IN ({marks}) AND matches(title || ' ' || author)
+    issue_filter = " AND substr(title,2,7)=?" if issue else ""
+    if issue:
+        keys = [*keys, issue]
+    sql = f"""SELECT * FROM articles WHERE source IN ({marks}){issue_filter} AND matches(title || ' ' || author)
               ORDER BY {order}, source,url LIMIT ? OFFSET ?"""
-    return [dict(r, channel=SOURCES[r["source"]]["label"]) for r in db.execute(sql, [*keys, limit, offset])]
+
+    result = []
+    for r in db.execute(sql, [*keys, limit, offset]):
+        item = dict(r, channel=SOURCES[r["source"]]["label"])
+        if r["source"] == "cicir-journal":
+            item["issue"] = r["title"][1:8]
+        result.append(item)
+    return result
 
 
 def display_source(row):
@@ -228,7 +264,7 @@ class Handler(BaseHTTPRequestHandler):
                 if parts.path in ("/articles", "/feed.xml"):
                     result = query(db, p.get("source", ""), p.get("q", ""),
                                    int(p.get("limit", 30)), int(p.get("offset", 0)),
-                                   p.get("sort", "seen" if parts.path == "/feed.xml" else "published"))
+                                   p.get("sort", "seen" if parts.path == "/feed.xml" else "published"), p.get("issue", ""))
                     if parts.path == "/feed.xml":
                         mime = "application/rss+xml"
                         result = rss(result)
@@ -266,6 +302,7 @@ def main():
         if cmd in ("list", "sync"):
             parser.add_argument("--source", choices=sorted(set(SOURCES) | set(CAT["organizations"])))
         if cmd == "list":
+            parser.add_argument("--issue", default="", help="CICIR issue YYYY-NN, e.g. 2026-11")
             parser.add_argument("--limit", type=int, default=30)
             parser.add_argument("--offset", type=int, default=0)
             parser.add_argument("--sort", choices=["published", "seen"], default="published")
@@ -307,7 +344,7 @@ def main():
                 f"{r['source']} {r['checked']} {r['error'] or r['count']}" for r in rows))
         else:
             try:
-                rows = query(db, args.source, args.q, args.limit, args.offset, args.sort)
+                rows = query(db, args.source, args.q, args.limit, args.offset, args.sort, args.issue)
             except (ValueError, OverflowError) as exc:
                 cli.error(str(exc))
             print(dumps(rows) if args.json else "\n".join(

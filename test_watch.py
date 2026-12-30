@@ -167,3 +167,57 @@ class ChineseTests(unittest.TestCase):
             row, = watch.query(db, "cicir")
             self.assertEqual(row["url"], url)
             self.assertIn("색인일", row["channel"])
+
+
+class EditionTests(unittest.TestCase):
+    def test_recover_title(self):
+        import editions
+        html = """<div><a href="/perspectiveDetail/999">瞭解更多</a>
+            <a href="/perspectiveDetail/999">瞭解更多</a></div>"""
+        saved = {}
+        with patch("editions.time.sleep"):
+            editions.perspectives(html, lambda url: (
+                "<h2>政策研究專題</h2>12-03-2026".encode(), url), saved)
+        self.assertEqual(saved[editions.perspective_link(999)][0], "政策研究專題")
+
+    def test_rss(self):
+        import editions
+        xml = """<rss version="2.0"><channel><item><title>財團法人國策研究院文教基金會::</title>
+        <source url="https://www.inpr.org.tw">INPR</source></item>
+        <item><title>政策研究專題</title><source url="https://www.inpr.org.tw">INPR</source>
+        <link>https://news.google.com/rss/articles/abc</link></item></channel></rss>"""
+        saved = {}
+        self.assertEqual(editions.news_titles(xml.encode(), saved), 1)
+        self.assertEqual(len(saved), 1)
+
+    def test_issue_validation(self):
+        import editions
+        html = """<h1 class="H2Style">现代国际关系</h1>1000-6192
+        <div class="qktongbu"><h2 class="catalog-vol">2026年 第11期</h2>
+        <div class="ct-detail"><p><span class="caption">
+        <a onclick="openDetail('/Literature/secure/articleinfo?params=stub')">Paper</a>
+        </span><span data-id="XDGJGX2026011001"></span></p></div></div>
+        <div class="qktongbu2"><div class="ct-detail"><span class="caption">
+        <a>Paper</a></span></div></div>"""
+        self.assertEqual(editions.parse_issue(html)[0], "2026-11")
+        for bad in (html.replace("1001", "1002"), html.replace("<a>Paper", "<a>Other")):
+            with self.assertRaises(ValueError):
+                editions.parse_issue(bad)
+
+    def test_index_archive(self):
+        with (closing(watch.connect(":memory:")) as db,
+              patch("watch.download", side_effect=OSError("offline")),
+              patch("editions.collect_issues", side_effect=OSError("offline"))):
+            for _ in range(2):
+                self.assertEqual(watch.refresh(db, ["cicir-journal", "inpr-views"]), 0)
+            views = watch.query(db, "inpr-views", limit=500)
+            self.assertGreaterEqual(len(views), 65)
+            self.assertTrue(all(row["title"].strip() for row in views))
+            for i, count in enumerate([7, 12, 6, 11, 6, 7, 6, 6, 6, 6, 6], 1):
+                code = f"2026-{i:02}"
+                rows = watch.query(db, issue=code)
+                self.assertEqual(len(rows), count)
+                self.assertTrue(all(row["issue"] == code for row in rows))
+                self.assertEqual(len(ET.fromstring(watch.rss(rows)).findall("./channel/item")), count)
+            with self.assertRaises(ValueError):
+                watch.query(db, issue="2026-13")

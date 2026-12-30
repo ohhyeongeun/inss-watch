@@ -47,7 +47,7 @@ python -m unittest
 
 ## 수집 범위와 한계
 
-2026-12-30 기준 국외 26곳과 국내 12곳을 [catalog.json](catalog.json)에 기록했습니다. 협력기관 38곳 전체와 INSS 자체를 합쳐 52개 채널을 설정했습니다.
+2026-12-30 기준 국외 26곳과 국내 12곳을 [catalog.json](catalog.json)에 기록했습니다. 협력기관 38곳 전체와 INSS 자체를 합쳐 54개 채널을 설정했습니다.
 
 - INSS 6종은 이슈브리프, 전략보고, 국가전략연구, 국가안보와 전략, JOEAA, 정세 포커스입니다. 학술지 목록은 호 단위일 수 있습니다.
 - Crossref는 International Affairs, The RUSI Journal, India Quarterly, World Economy and International Relations, China Quarterly of International Strategic Studies, The Korean Journal of Defense Analysis를 ISSN으로 조회합니다. 각 기관과 학술지를 연결한 근거는 채널의 `evidence`에 있습니다. 최신 등록분 10건을 발행일 기준으로 조회하며 서평이나 사설도 포함됩니다. 과거 자료만 등록된 학술지도 있습니다.
@@ -90,7 +90,7 @@ OpenAlex 채널은 저자 소속을 기준으로 수집합니다. 기관의 공�
 | cicir-maxue | 中美聚焦 기고 · 马雪 | 10 | 2026-12-11 |
 | cicir-liyan-tech | 中美聚焦 기고 · 李艳 | 5 | 2026-12-04 |
 
-앞 세 채널은 Google 뉴스 RSS에서 2025년 이후 공식 도메인으로 표시된 항목을 선별합니다. `published`는 RSS에 기록된 날짜라 실제 발행일과 다를 수 있습니다. 검색 결과는 바뀔 수 있고 전체 목차를 보장하지 않습니다. 직접 확인한 일부 링크와 수록 호는 카탈로그에 기록했고 나머지는 Google 뉴스 경유 링크를 제공합니다. INPR의 [臺灣觀點](https://www.inpr.org.tw/perspectives/10?lang=zh-tw)은 색인에서 개별 제목이 누락되는 경우가 많아 자동 수집 대상에서 제외했습니다. [2026년 9월 기고문](https://www.inpr.org.tw/perspectiveDetail/351?lang=zh-tw)은 원문에서 볼 수 있습니다.
+앞 세 채널은 Google 뉴스 RSS에서 2025년 이후 공식 도메인으로 표시된 항목을 선별합니다. `published`는 RSS에 기록된 날짜라 실제 발행일과 다를 수 있습니다. 검색 결과는 바뀔 수 있고 전체 목차를 보장하지 않습니다. 직접 확인한 일부 링크와 수록 호는 카탈로그에 기록했고 나머지는 Google 뉴스 경유 링크를 제공합니다. 臺灣觀點은 아래의 전용 채널에서 수집합니다. [2026년 9월 기고문](https://www.inpr.org.tw/perspectiveDetail/351?lang=zh-tw)은 원문에서 볼 수 있습니다.
 
 中美聚焦 채널은 필자 페이지의 이름과 CICIR 소속 표기를 확인한 뒤 첫 페이지의 2025년 이후 기고문을 수집합니다. 날짜는 해당 매체의 게시일입니다. 외부 기고문과 좌담회 결과에는 동료 심사 논문이라는 의미가 없습니다.
 
@@ -103,6 +103,32 @@ python watch.py list --source cicir-reports --json
 ```
 
 서버 실행 후 [INPR 좌담회 RSS](http://127.0.0.1:8787/feed.xml?source=inpr-zh&sort=published)와 [CICIR 보고서 RSS](http://127.0.0.1:8787/feed.xml?source=cicir-reports&sort=published)를 구독할 수 있습니다.
+
+### 臺灣觀點과 《现代国际关系》 전체 목차
+
+기존 사용자는 `git pull --ff-only` 후 가상환경에서 `python -m pip install -r requirements.txt`를 다시 실행합니다. CICIR의 자바스크립트 목차에는 Playwright를 사용합니다. Windows는 설치된 Microsoft Edge를 사용하고 macOS와 Linux는 `python -m playwright install chromium`으로 브라우저를 준비합니다. 서버를 다시 시작하면 예약 수집에도 두 채널이 포함됩니다.
+
+```sh
+python watch.py sync --source inpr-views
+python watch.py list --source inpr-views --limit 500
+python watch.py sync --source cicir-journal
+python watch.py list --issue 2026-11
+python watch.py list --source cicir-journal --limit 500 --json
+python watch.py status
+```
+
+**INPR**. [臺灣觀點 공식 목록](https://www.inpr.org.tw/perspectives?lang=zh-tw)의 개별 링크를 기준으로 제목을 읽습니다. 목록 제목이 없으면 같은 글 번호의 보관 기록과 상세 화면 제목을 순서대로 확인합니다. 2026-12-30 확인한 65건의 서지정보를 [inpr_titles.json](inpr_titles.json)에 포함했습니다. 날짜는 공식 목록 표기를 따릅니다. 이번 실행 환경에서 직접 접속은 HTTP 403으로 차단됐습니다. 이 경우 공식 도메인의 RSS 검색 결과에서 제목이 있는 항목만 추가하고 `status`에 갱신 오류와 제목이 불분명한 RSS 항목 수를 표시합니다. 이 수에는 이미 저장한 글도 포함될 수 있습니다. 보관 목록만으로 새 글 전체 수집을 보장할 수 없습니다.
+
+**CICIR**. [국가철학사회과학문헌센터](https://ncpssd.org/journal/details.aspx?gch=81437X&langType=1)의 ISSN 1000-6192 학술지를 대상으로 합니다. 최신 호와 2026년 이후 미수집 호를 확인합니다. 각 호의 일반 목차와 전체 호 읽기 목록에서 제목과 순서가 일치하고 항목 ID가 연속일 때만 저장합니다. 한 번에 모든 항목이 검증된 호를 저장하며 실패한 호는 다음 실행에서 재시도합니다. 같은 문헌센터 내부의 두 화면을 대조하므로 발행처에서 색인에 제공하지 않은 항목은 감지할 수 없습니다.
+
+2026-12-30 기준 공개된 2026년 제1–11호의 [목차 79건](cicir_issues.json)을 포함했습니다. 제12호는 확인 시점에 목록에 없었습니다. 투고 관련 안내와 인용 형식 등 편집 자료도 포함합니다. 제목·저자·쪽수와 문헌센터의 상세 링크를 제공하며 원문 이용은 제공처 접근 조건에 따릅니다. `issue`는 연도와 호 번호이고 `published`에는 연도만 기록합니다. 예를 들어 `2026-11`은 제11호입니다. 기존 `cicir-zh`의 일부 글과 중복될 수 있습니다.
+
+- [제11호 JSON](http://127.0.0.1:8787/articles?issue=2026-11&limit=500)
+- [제11호 RSS](http://127.0.0.1:8787/feed.xml?issue=2026-11&limit=500)
+- [모든 신규 호 구독](http://127.0.0.1:8787/feed.xml?source=cicir-journal&limit=500)
+- [臺灣觀點 RSS](http://127.0.0.1:8787/feed.xml?source=inpr-views&limit=500)
+
+두 채널은 실시간 갱신 실패 시에도 저장된 자료와 동봉된 목록을 유지합니다. 이때 단독 `sync`는 종료 코드 1을 반환합니다. `status`는 마지막 작업에서 처리한 건수와 오류를 표시하며 보관 자료의 총건수와 다를 수 있습니다.
 
 ## 관계 해석
 
