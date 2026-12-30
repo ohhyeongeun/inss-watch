@@ -1,0 +1,690 @@
+{
+  "origin": "https://www.inss.re.kr/introduction/PageContent/20200922175242994.do",
+  "checked": "2026-12-30",
+  "organizations": {
+    "inss": {
+      "name": "국가안보전략연구원",
+      "country": "대한민국",
+      "homepage": "https://www.inss.re.kr/",
+      "intelligence": {
+        "status": "historical",
+        "note": "국립국어원은 전신의 1977년 국정원 산하 설립을 기술한다. 현재 지휘 관계는 별도 확인 필요.",
+        "evidence": "https://kli.korean.go.kr/term/trgtWord/indexTrgtWord.do?trgtWordNo=2060612"
+      },
+      "sources": [
+        "inss-ib",
+        "inss-js",
+        "inss-sr1",
+        "inss-in",
+        "inss-joeaa",
+        "inss-yc"
+      ]
+    },
+    "gvi": {
+      "name": "국관지고(GVI)",
+      "country": "중국",
+      "signed": "2026-10-20",
+      "homepage": "https://www.grandview.cn",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": [
+        "gvi"
+      ]
+    },
+    "osw": {
+      "name": "동방연구센터(OSW)",
+      "country": "폴란드",
+      "signed": "2026-09-16",
+      "homepage": "https://www.osw.waw.pl/en",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": [
+        "osw"
+      ]
+    },
+    "icwa": {
+      "name": "세계문제협회(ICWA)",
+      "country": "인도",
+      "signed": "2026-09-10",
+      "homepage": "https://icwa.in",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": [
+        "icwa-journal"
+      ]
+    },
+    "trends": {
+      "name": "트렌즈 그룹",
+      "country": "아랍에미리트",
+      "signed": "2026-05-18",
+      "homepage": "https://trendsresearch.org",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": [
+        "trends"
+      ]
+    },
+    "niss": {
+      "name": "국가안보연구소(NISS)",
+      "country": "몽골",
+      "signed": "2026-03-29",
+      "homepage": "https://niss.gov.mn",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": [
+        "niss"
+      ]
+    },
+    "stimson": {
+      "name": "스팀슨센터",
+      "country": "미국",
+      "signed": "2026-01-17",
+      "homepage": "https://www.stimson.org",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": [
+        "stimson"
+      ]
+    },
+    "kieas": {
+      "name": "게이오대학교 동아시아연구소(KIEAS)",
+      "country": "일본",
+      "signed": "2025-12-02",
+      "homepage": "https://www.kieas.keio.ac.jp/english/index.html",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": [
+        "kieas"
+      ]
+    },
+    "riac": {
+      "name": "러시아국제문제위원회(RIAC)",
+      "country": "러시아",
+      "signed": "2025-11-24",
+      "homepage": "https://russiancouncil.ru/en",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": [
+        "riac"
+      ]
+    },
+    "kki": {
+      "name": "공산주의연구소(KKI)",
+      "country": "헝가리",
+      "signed": "2024-11-21",
+      "homepage": "https://kommunizmuskutato.hu/en",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": [
+        "kki"
+      ]
+    },
+    "ccas": {
+      "name": "중국분석전략연구센터(CCAS)",
+      "country": "인도",
+      "signed": "2024-05-29",
+      "homepage": "https://www.ccasindia.org/",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": [
+        "ccas"
+      ]
+    },
+    "inpr": {
+      "name": "국책연구원(INPR)",
+      "country": "대만",
+      "signed": "2024-02-20",
+      "homepage": "https://www.inpr.org.tw/",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": []
+    },
+    "faps": {
+      "name": "아태평화연구기금회(FAPS)",
+      "country": "대만",
+      "signed": "2024-02-19",
+      "homepage": "https://www.faps.org.tw/",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": [
+        "faps"
+      ]
+    },
+    "evc": {
+      "name": "유럽의 가치 연구소(EVC)",
+      "country": "체코",
+      "signed": "2023-10-24",
+      "homepage": "https://europeanvalues.cz/",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": [
+        "evc"
+      ]
+    },
+    "hiia": {
+      "name": "국제관계연구소(HIIA)",
+      "country": "헝가리",
+      "signed": "2023-10-17",
+      "homepage": "https://kki.hu/",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": [
+        "hiia"
+      ]
+    },
+    "ieas": {
+      "name": "동아시아연구원(IEAS)",
+      "country": "태국",
+      "signed": "2020-06-16",
+      "homepage": "https://sites.google.com/a/asia.tu.ac.th/institute-of-east-asian-studies/",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": []
+    },
+    "frs": {
+      "name": "전략연구재단(FRS)",
+      "country": "프랑스",
+      "signed": "2017-11-27",
+      "homepage": "https://frstrategie.org/",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": []
+    },
+    "siis": {
+      "name": "상해국제문제연구원(SIIS)",
+      "country": "중국",
+      "signed": "2017-03-31",
+      "homepage": "http://www.siis.org.cn/EnIndex",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": [
+        "siis-journal"
+      ]
+    },
+    "aparc": {
+      "name": "스탠퍼드대학교 아시아태평양 연구소(APARC)",
+      "country": "미국",
+      "signed": "2016-10-12",
+      "homepage": "https://aparc.fsi.stanford.edu/",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": [
+        "aparc"
+      ]
+    },
+    "pf": {
+      "name": "원경기금회 (PF)",
+      "country": "대만",
+      "signed": "2016-05-23",
+      "homepage": "https://www.pf.org.tw",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": [
+        "pf"
+      ]
+    },
+    "imemo": {
+      "name": "세계경제 및 국제관계 연구소(IMEMO)",
+      "country": "러시아",
+      "signed": "2016-05-20",
+      "homepage": "https://www.imemo.ru/en/",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": [
+        "imemo-journal"
+      ]
+    },
+    "chatham": {
+      "name": "왕립국제문제연구소",
+      "country": "영국",
+      "signed": "2015-05-19",
+      "homepage": "https://www.chathamhouse.org/",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": [
+        "chatham",
+        "chatham-journal"
+      ]
+    },
+    "rusi": {
+      "name": "왕립합동군사연구소(RUSI)",
+      "country": "영국",
+      "signed": "2015-05-18",
+      "homepage": "https://rusi.org/",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": [
+        "rusi",
+        "rusi-journal"
+      ]
+    },
+    "ict": {
+      "name": "대테러연구소(ICT)",
+      "country": "이스라엘",
+      "signed": "2014-03-27",
+      "homepage": "https://www.ict.org.il/",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": []
+    },
+    "iss": {
+      "name": "전략연구소(ISS)",
+      "country": "몽골",
+      "signed": "2012-01-01",
+      "homepage": "http://iss.gov.mn/",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": [
+        "iss"
+      ]
+    },
+    "jiia": {
+      "name": "국제문제연구소(JIIA)",
+      "country": "일본",
+      "signed": "2010-05-11",
+      "homepage": "https://www2.jiia.or.jp/en/",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": [
+        "jiia"
+      ]
+    },
+    "cicir": {
+      "name": "현대국제관계연구원(CICIR)",
+      "country": "중국",
+      "signed": "2006-05-03",
+      "homepage": "http://www.cicir.ac.cn/NEW/index.html",
+      "intelligence": {
+        "status": "external_assessment",
+        "note": "미국 USCC 2023년 연례보고서는 중국 국가안전부의 지휘를 받는다고 평가했다. 학술지에 대한 판단은 포함하지 않는다.",
+        "evidence": "https://www.uscc.gov/sites/default/files/2023-11/2023_Annual_Report_to_Congress.pdf#page=543"
+      },
+      "sources": []
+    },
+    "kdia": {
+      "name": "한국방위산업진흥회",
+      "country": "대한민국",
+      "signed": "2026-08-27",
+      "homepage": null,
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": [],
+      "note": "INSS 링크 대상과 기관명 불일치 가능성으로 URL 생략"
+    },
+    "kai": {
+      "name": "한국항공우주산업",
+      "country": "대한민국",
+      "signed": "2026-08-20",
+      "homepage": null,
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": [],
+      "note": "INSS 링크 대상과 기관명 불일치 가능성으로 URL 생략"
+    },
+    "nanet": {
+      "name": "국회도서관",
+      "country": "대한민국",
+      "signed": "2023-04-20",
+      "homepage": "https://www.nanet.go.kr/main.do",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": []
+    },
+    "stepi": {
+      "name": "과학기술정책연구원(STEPI)",
+      "country": "대한민국",
+      "signed": "2022-04-28",
+      "homepage": "https://www.stepi.re.kr/",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": [
+        "stepi"
+      ]
+    },
+    "gs": {
+      "name": "강남세브란스병원",
+      "country": "대한민국",
+      "signed": "2021-05-18",
+      "homepage": "https://gs.severance.healthcare/gs/index.do",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": []
+    },
+    "jpi": {
+      "name": "제주평화연구원(JPI)",
+      "country": "대한민국",
+      "signed": "2021-03-27",
+      "homepage": "http://www.jpi.or.kr",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": [
+        "jpi"
+      ]
+    },
+    "kdi": {
+      "name": "한국개발연구원(KDI)",
+      "country": "대한민국",
+      "signed": "2017-05-08",
+      "homepage": "http://www.kdi.re.kr/",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": [
+        "kdi"
+      ]
+    },
+    "nsr": {
+      "name": "국가보안기술연구소",
+      "country": "대한민국",
+      "signed": "2014-12-23",
+      "homepage": null,
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": [],
+      "note": "INSS 링크 대상과 기관명 불일치 가능성으로 URL 생략"
+    },
+    "ssipu": {
+      "name": "숭실평화통일연구원(SSIPU)",
+      "country": "대한민국",
+      "signed": "2014-12-19",
+      "homepage": "https://ssipu.ssu.ac.kr/",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": []
+    },
+    "kida": {
+      "name": "한국국방연구원(KIDA)",
+      "country": "대한민국",
+      "signed": "2014-02-18",
+      "homepage": "https://www.kida.re.kr/",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": [
+        "kida-journal"
+      ]
+    },
+    "kinu": {
+      "name": "통일연구원(KINU)",
+      "country": "대한민국",
+      "signed": "2014-02-18",
+      "homepage": "http://www.kinu.or.kr/",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": [
+        "kinu"
+      ]
+    },
+    "knda": {
+      "name": "국립외교원(KNDA)",
+      "country": "대한민국",
+      "signed": "2014-02-18",
+      "homepage": "http://www.knda.go.kr/knda/hmpg/kor/main/HmpgMain.do",
+      "intelligence": {
+        "status": "unassessed"
+      },
+      "sources": []
+    }
+  },
+  "sources": {
+    "inss-ib": {
+      "organization": "inss",
+      "kind": "inss",
+      "url": "https://www.inss.re.kr/publication/bbs/ib_list.do",
+      "label": "이슈브리프"
+    },
+    "inss-js": {
+      "organization": "inss",
+      "kind": "inss",
+      "url": "https://www.inss.re.kr/publication/bbs/js_list.do",
+      "label": "전략보고"
+    },
+    "inss-sr1": {
+      "organization": "inss",
+      "kind": "inss",
+      "url": "https://www.inss.re.kr/publication/bbs/sr1_list.do",
+      "label": "국가전략연구"
+    },
+    "inss-in": {
+      "organization": "inss",
+      "kind": "inss",
+      "url": "https://www.inss.re.kr/publication/bbs/in_list.do",
+      "label": "국가안보와 전략"
+    },
+    "inss-joeaa": {
+      "organization": "inss",
+      "kind": "inss",
+      "url": "https://www.inss.re.kr/publication/bbs/joeaa_list.do",
+      "label": "JOEAA"
+    },
+    "inss-yc": {
+      "organization": "inss",
+      "kind": "inss",
+      "url": "https://www.inss.re.kr/publication/bbs/yc_list.do",
+      "label": "정세포커스"
+    },
+    "osw": {
+      "organization": "osw",
+      "kind": "feed",
+      "url": "https://www.osw.waw.pl/rss.xml",
+      "label": "기관 피드"
+    },
+    "stimson": {
+      "organization": "stimson",
+      "kind": "feed",
+      "url": "https://www.stimson.org/feed/",
+      "label": "기관 피드"
+    },
+    "riac": {
+      "organization": "riac",
+      "kind": "html",
+      "url": "https://russiancouncil.ru/en/",
+      "label": "분석·발간물",
+      "pattern": "^/en/(analytics-and-comments/[^/]+/[^/]+|activity/publications/[^/]+)"
+    },
+    "iss": {
+      "organization": "iss",
+      "kind": "feed",
+      "url": "https://iss.gov.mn/?feed=rss2",
+      "label": "기관 피드"
+    },
+    "rusi": {
+      "organization": "rusi",
+      "kind": "feed",
+      "url": "https://www.rusi.org/rss/latest-publications.xml",
+      "label": "기관 피드"
+    },
+    "hiia": {
+      "organization": "hiia",
+      "kind": "feed",
+      "url": "https://hiia.hu/feed/",
+      "label": "기관 피드"
+    },
+    "evc": {
+      "organization": "evc",
+      "kind": "feed",
+      "url": "https://europeanvalues.cz/en/feed/",
+      "label": "기관 피드"
+    },
+    "trends": {
+      "organization": "trends",
+      "kind": "feed",
+      "url": "https://trendsresearch.org/feed/",
+      "label": "기관 소식"
+    },
+    "gvi": {
+      "organization": "gvi",
+      "kind": "html",
+      "url": "https://www.grandview.cn",
+      "label": "발간물·분석",
+      "pattern": "^/(Commentary|Publication)/[0-9]"
+    },
+    "niss": {
+      "organization": "niss",
+      "kind": "html",
+      "url": "https://niss.mn/mn",
+      "label": "발간물·분석",
+      "pattern": "^/mn/posts/"
+    },
+    "kieas": {
+      "organization": "kieas",
+      "kind": "html",
+      "url": "https://www.kieas.keio.ac.jp/english/index.html",
+      "label": "학술행사",
+      "pattern": "^information/index.html#"
+    },
+    "kki": {
+      "organization": "kki",
+      "kind": "html",
+      "url": "https://kommunizmuskutato.hu/en",
+      "label": "기관 소식",
+      "pattern": "^/en/news/"
+    },
+    "ccas": {
+      "organization": "ccas",
+      "kind": "html",
+      "url": "https://www.ccasindia.org/",
+      "label": "발간물·분석",
+      "pattern": "[.]pdf$"
+    },
+    "faps": {
+      "organization": "faps",
+      "kind": "html",
+      "url": "https://www.faps.org.tw/",
+      "label": "기관 게시물",
+      "pattern": "^article-ap-"
+    },
+    "aparc": {
+      "organization": "aparc",
+      "kind": "html",
+      "url": "https://aparc.fsi.stanford.edu/publications",
+      "label": "발간물·분석",
+      "pattern": "^/publication/"
+    },
+    "pf": {
+      "organization": "pf",
+      "kind": "html",
+      "url": "https://www.pf.org.tw",
+      "label": "발간물·분석",
+      "pattern": "/(12|13|38|61)-[0-9]"
+    },
+    "chatham": {
+      "organization": "chatham",
+      "kind": "html",
+      "url": "https://www.chathamhouse.org/",
+      "label": "분석 및 미디어",
+      "pattern": "^/20[0-9]{2}/[0-9]{2}/"
+    },
+    "jiia": {
+      "organization": "jiia",
+      "kind": "html",
+      "url": "https://www.jiia.or.jp/eng/",
+      "label": "발간물·분석",
+      "pattern": "^/eng/(report/.+?/[0-9]|upload/.*[.]pdf)"
+    },
+    "jpi": {
+      "organization": "jpi",
+      "kind": "html",
+      "url": "https://www.jpi.or.kr",
+      "label": "발간물·분석",
+      "pattern": "board_view.php[?]board_id=(peacenet|discourse|forum)"
+    },
+    "kdi": {
+      "organization": "kdi",
+      "kind": "html",
+      "url": "https://www.kdi.re.kr/",
+      "label": "발간물·분석",
+      "pattern": "/research/(focusView|reportView|jep|monTrends)[?]pub_no="
+    },
+    "kinu": {
+      "organization": "kinu",
+      "kind": "html",
+      "url": "https://www.kinu.or.kr/main/index.do",
+      "label": "발간물·분석",
+      "pattern": "/module/report/view"
+    },
+    "stepi": {
+      "organization": "stepi",
+      "kind": "html",
+      "url": "https://www.stepi.re.kr/site/stepiko/main.do",
+      "label": "발간물·분석",
+      "pattern": "/report/View.do"
+    },
+    "chatham-journal": {
+      "organization": "chatham",
+      "kind": "crossref",
+      "url": "https://api.crossref.org/journals/0020-5850/works?rows=10&sort=published&order=desc&select=DOI,title,published,author",
+      "label": "International Affairs",
+      "evidence": "https://www.chathamhouse.org/publications/international-affairs-journal"
+    },
+    "rusi-journal": {
+      "organization": "rusi",
+      "kind": "crossref",
+      "url": "https://api.crossref.org/journals/0307-1847/works?rows=10&sort=published&order=desc&select=DOI,title,published,author",
+      "label": "The RUSI Journal",
+      "evidence": "https://www.rusi.org/explore-our-research/publications/rusi-journal"
+    },
+    "icwa-journal": {
+      "organization": "icwa",
+      "kind": "crossref",
+      "url": "https://api.crossref.org/journals/0974-9284/works?rows=10&sort=published&order=desc&select=DOI,title,published,author",
+      "label": "India Quarterly",
+      "evidence": "https://in.sagepub.com/en-in/ind/journal/india-quarterly"
+    },
+    "imemo-journal": {
+      "organization": "imemo",
+      "kind": "crossref",
+      "url": "https://api.crossref.org/journals/0131-2227/works?rows=10&sort=published&order=desc&select=DOI,title,published,author",
+      "label": "World Economy and International Relations",
+      "evidence": "https://www.imemo.ru/en/publications/periodical/meimo/about/info"
+    },
+    "siis-journal": {
+      "organization": "siis",
+      "kind": "crossref",
+      "url": "https://api.crossref.org/journals/2377-7400/works?rows=10&sort=published&order=desc&select=DOI,title,published,author",
+      "label": "China Quarterly of International Strategic Studies",
+      "evidence": "https://www.siis.org.cn/xsqk/12103.jhtml"
+    },
+    "kida-journal": {
+      "organization": "kida",
+      "kind": "crossref",
+      "url": "https://api.crossref.org/journals/1016-3271/works?rows=10&sort=published&order=desc&select=DOI,title,published,author",
+      "label": "The Korean Journal of Defense Analysis",
+      "evidence": "https://www.kida.re.kr/index.do?lang=en"
+    }
+  }
+}
