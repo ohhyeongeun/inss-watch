@@ -149,7 +149,8 @@
         "status": "unassessed"
       },
       "sources": [
-        "inpr"
+        "inpr",
+        "inpr-zh"
       ]
     },
     "faps": {
@@ -333,7 +334,12 @@
         "evidence": "https://www.uscc.gov/sites/default/files/2023-11/2023_Annual_Report_to_Congress.pdf#page=543"
       },
       "sources": [
-        "cicir"
+        "cicir",
+        "cicir-zh",
+        "cicir-reports",
+        "cicir-liyan",
+        "cicir-maxue",
+        "cicir-liyan-tech"
       ]
     },
     "kdia": {
@@ -796,6 +802,71 @@
       "kind": "ifans",
       "label": "외교안보연구소 발간자료",
       "url": "https://www.ifans.go.kr/knda/ifans/kor/pblct/PblctList.do?menuCl=P07"
+    },
+    "inpr-zh": {
+      "organization": "inpr",
+      "kind": "zh_index",
+      "label": "INPR 좌담회 결과 · 번체 (RSS 색인일)",
+      "url": "https://news.google.com/rss/search?q=site%3Ainpr.org.tw%20%E8%BE%A6%E7%90%86%E6%83%85%E5%BD%A2&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+      "domain": "inpr.org.tw",
+      "section": "meetings",
+      "evidence": "https://www.inpr.org.tw/activitys?lang=zh-tw",
+      "permalinks": {
+        "「2026台灣地方大選結果」座談會辦理情形": "https://www.inpr.org.tw/activityDetail/517?lang=zh-tw",
+        "國策研究院「東協、APEC、川普亞洲行」座談會辦理情形": "https://www.inpr.org.tw/activityDetail/516?lang=zh-tw",
+        "國策研究院「2026 美國期中選後局勢與對台影響」座談會辦理情形": "https://www.inpr.org.tw/activityDetail/358?lang=zh-tw"
+      }
+    },
+    "cicir-zh": {
+      "organization": "cicir",
+      "kind": "zh_index",
+      "label": "CICIR 연구 글·학술지 · 간체 (RSS 색인일)",
+      "url": "https://news.google.com/rss/search?q=site%3Acicir.ac.cn%20after%3A2025-01-01&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "domain": "cicir.ac.cn",
+      "section": "articles",
+      "evidence": "https://www.cicir.ac.cn/NEW/index.html",
+      "papers": {
+        "中美建设性战略稳定关系的内涵、动因与路径探析": {
+          "issue": "《现代国际关系》2026年第10期",
+          "year": "2026",
+          "url": "https://oss.aisixiang.com/download/daa22de2e3c2f1a8b9af80609d287114.pdf"
+        },
+        "瞄准台海：日本急速强军的意图与风险": {
+          "issue": "《现代国际关系》2026年第1期",
+          "year": "2026",
+          "url": "https://oss.aisixiang.com/download/07dcc5872a5700db9d5529d5e8692465.pdf"
+        }
+      }
+    },
+    "cicir-reports": {
+      "organization": "cicir",
+      "kind": "zh_index",
+      "label": "CICIR 现代院报告 · 간체 (RSS 색인일)",
+      "url": "https://news.google.com/rss/search?q=site%3Acicir.ac.cn%20%22%E7%8E%B0%E4%BB%A3%E9%99%A2%E6%8A%A5%E5%91%8A%22&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+      "domain": "cicir.ac.cn",
+      "section": "reports",
+      "evidence": "https://www.cicir.ac.cn/NEW/index.html"
+    },
+    "cicir-liyan": {
+      "organization": "cicir",
+      "kind": "focus_cn",
+      "label": "中美聚焦 외부 기고 · 李岩",
+      "url": "https://cn.chinausfocus.com/author/10420/%E6%9D%8E%E5%B2%A9-li-yan.html",
+      "author": "李岩"
+    },
+    "cicir-maxue": {
+      "organization": "cicir",
+      "kind": "focus_cn",
+      "label": "中美聚焦 외부 기고 · 马雪",
+      "url": "https://cn.chinausfocus.com/author/20930/%E9%A9%AC%E9%9B%AA-ma-xue.html",
+      "author": "马雪"
+    },
+    "cicir-liyan-tech": {
+      "organization": "cicir",
+      "kind": "focus_cn",
+      "label": "中美聚焦 외부 기고 · 李艳",
+      "url": "https://cn.chinausfocus.com/author/21045/%E6%9D%8E%E8%89%B3-li-yan%2C.html",
+      "author": "李艳"
     }
   }
 }

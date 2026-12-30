@@ -19,6 +19,7 @@ from bs4 import BeautifulSoup
 import requests
 import feedparser
 
+from chinese import columns, indexed
 from partners import latest_issue, publications
 
 CAT = json.loads(Path(__file__).with_name("catalog.json").read_text(encoding="utf8"))
@@ -31,7 +32,11 @@ def clean(value):
 
 def extract(spec, data, base):
     kind = spec["kind"]
-    if kind not in ("inss", "html", "feed", "crossref"):
+    if kind == "zh_index":
+        yield from indexed(spec, data)
+    elif kind == "focus_cn":
+        yield from columns(spec, data)
+    elif kind not in ("inss", "html", "feed", "crossref"):
         yield from publications(spec, data)
     elif kind == "crossref":
         for item in json.loads(data)["message"]["items"]:
@@ -144,6 +149,11 @@ def refresh(db, keys):
             for key, rows, error in results:
                 now = datetime.now(timezone.utc).isoformat()
                 with db:
+                    # The news index may rotate its redirect URL between syncs.
+                    if SOURCES[key]["kind"] == "zh_index":
+                        db.executemany("""UPDATE OR IGNORE articles SET url=?
+                            WHERE source=? AND title=? AND published=?""",
+                            [(url, key, title, pub) for _, url, title, pub, _ in rows])
                     db.executemany("""INSERT INTO articles VALUES(?,?,?,?,?,?)
                       ON CONFLICT(source,url) DO UPDATE SET title=excluded.title,
                       published=excluded.published, author=excluded.author""",
@@ -181,7 +191,7 @@ def query(db, source="", q="", limit=30, offset=0, sort="published"):
 
 def display_source(row):
     key = row["source"]
-    if SOURCES[key]["kind"] == "openalex":
+    if SOURCES[key]["kind"] in ("openalex", "zh_index", "focus_cn"):
         return key + " · " + SOURCES[key]["label"]
     return key
 

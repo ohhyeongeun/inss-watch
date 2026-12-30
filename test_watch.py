@@ -118,3 +118,52 @@ class PartnerTests(unittest.TestCase):
             with self.subTest(key=key):
                 row, = watch.extract(watch.SOURCES[key], html.encode(), "")
                 self.assertEqual(row[2], date)
+
+
+class ChineseTests(unittest.TestCase):
+    @staticmethod
+    def items(key, title, domain="www.cicir.ac.cn"):
+        item = f"""<item><title>{title} - publisher</title>
+          <link>https://news.google.com/rss/articles/abc</link>
+          <source url="https://{domain}">publisher</source>
+          <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate></item>"""
+        data = f'<rss version="2.0"><channel>{item}{item}</channel></rss>'.encode()
+        return list(watch.extract(watch.SOURCES[key], data, ""))
+
+    def test_index(self):
+        title = "「2026台灣地方大選結果」座談會辦理情形"
+        self.assertEqual(self.items("inpr-zh", title, "inpr.org.tw.example.org"), [])
+        self.assertEqual(self.items("inpr-zh", "歡迎報名座談會", "www.inpr.org.tw"), [])
+        row, = self.items("inpr-zh", title, "www.inpr.org.tw")
+        self.assertTrue(row[1].startswith("https://www.inpr.org.tw/activityDetail/"))
+        self.assertEqual(row[2], "2026-12-09")
+
+    def test_report_and_paper(self):
+        report = "【现代院报告】全球形势分析"
+        self.assertEqual(self.items("cicir-zh", report), [])
+        self.assertEqual(len(self.items("cicir-reports", report)), 1)
+        self.assertEqual(self.items("cicir-zh", "中国现代国际关系研究院"), [])
+        self.assertEqual(self.items("cicir-zh", "代表团来院座谈交流"), [])
+        paper, = self.items("cicir-zh", "中美建设性战略稳定关系的内涵、动因与路径探析")
+        self.assertTrue(paper[1].endswith(".pdf"))
+        self.assertIn("2026年第10期", paper[0])
+
+    def test_column_affiliation(self):
+        html = """<a class="name">李岩</a><i>中国现代国际关系研究院研究员</i>
+        <li><span class="date">2026-12-15 08:43:16</span>
+        <a class="tit" href="/foreign-policy/20261211/44529.html">评论</a></li>"""
+        spec = watch.SOURCES["cicir-liyan"]
+        row, = watch.extract(spec, html.encode(), "")
+        self.assertEqual(row[2:], ("2026-12-15", "李岩"))
+        with self.assertRaises(ValueError):
+            list(watch.extract(spec, html.replace("李岩", "李艳").encode(), ""))
+
+    def test_rotating_links(self):
+        key = "cicir-zh"
+        with closing(watch.connect(":memory:")) as db, patch("watch.fetch") as mock:
+            for url in ("https://example.org/1", "https://example.org/2"):
+                mock.return_value = key, [(key, url, "研究", "2026-01-01", "")], None
+                watch.refresh(db, [key])
+            row, = watch.query(db, "cicir")
+            self.assertEqual(row["url"], url)
+            self.assertIn("색인일", row["channel"])
