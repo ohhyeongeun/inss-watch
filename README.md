@@ -47,13 +47,35 @@ python -m unittest
 
 ## 수집 범위와 한계
 
-2026-12-30 기준 국외 26곳과 국내 12곳을 [catalog.json](catalog.json)에 기록했습니다. 이 중 협력기관 26곳과 INSS 자체를 합쳐 34개 채널을 설정했습니다.
+2026-12-30 기준 국외 26곳과 국내 12곳을 [catalog.json](catalog.json)에 기록했습니다. 협력기관 38곳 전체와 INSS 자체를 합쳐 46개 채널을 설정했습니다.
 
 - INSS 6종은 이슈브리프, 전략보고, 국가전략연구, 국가안보와 전략, JOEAA, 정세 포커스입니다. 학술지 목록은 호 단위일 수 있습니다.
 - Crossref는 International Affairs, The RUSI Journal, India Quarterly, World Economy and International Relations, China Quarterly of International Strategic Studies, The Korean Journal of Defense Analysis를 ISSN으로 조회합니다. 각 기관과 학술지를 연결한 근거는 채널의 `evidence`에 있습니다. 최신 등록분 10건을 발행일 기준으로 조회하며 서평이나 사설도 포함됩니다. 과거 자료만 등록된 학술지도 있습니다.
-- 나머지 22개 채널은 RSS와 공개 웹 목록에서 연구, 논평, 소식, 행사를 수집합니다. 사이트가 제공하는 최근 목록 위주이며 과거 전체 자료를 수집하지 않습니다. 제목에 분류나 요약이 섞일 수 있습니다.
-- 미연결 기관은 INPR, IEAS, FRS, ICT, CICIR, 한국방위산업진흥회, 한국항공우주산업, 국회도서관, 강남세브란스병원, 국가보안기술연구소, 숭실평화통일연구원, 국립외교원입니다. 링크 불일치, 접근 제한, 적합한 목록 미확인 등이 원인입니다.
+- 기존 22개 채널은 RSS와 공개 웹 목록에서 연구, 논평, 소식, 행사를 수집합니다. 사이트가 제공하는 최근 목록 위주이며 과거 전체 자료를 수집하지 않습니다. 제목에 분류나 요약이 섞일 수 있습니다.
 - 수집 실패 시 기존 자료를 유지합니다. 중복 기준은 채널 ID와 URL의 조합입니다. 원문 파일을 저장하지 않으며 원문 접근 조건과 저작권은 각 제공처에 따릅니다.
+
+### 추가 연동한 12개 기관
+
+2026-12-30 실시간 수집 검증에서 아래 12개 채널은 총 155건을 반환했습니다. 건수와 최신 발행일은 제공처의 색인 범위와 갱신 주기에 따라 달라집니다.
+
+| ID | 기관 | 수집 경로 | 검증 건수 |
+|---|---|---|---:|
+| ssipu | 숭실평화통일연구원 | [KCI 평화통일논총](https://www.kci.go.kr/kciportal/landing/journalHome.kci?sere_id=SER000006214) 최신 호 논문 | 7 |
+| ieas | 태국 탐마삿대 동아시아연구원 | [ThaiJO 학술지](https://so02.tci-thaijo.org/index.php/easttu/issue/current) 최신 호 논문 | 8 |
+| knda | 국립외교원 | [외교안보연구소 발간자료](https://www.ifans.go.kr/knda/ifans/kor/pblct/PblctList.do?menuCl=P07) | 10 |
+| nanet | 국회도서관 | [발간자료](https://www.nanet.go.kr/libintroduce/etc/selectDataPubList.do) 중 개별 뷰어 링크 | 9 |
+| kdia | 한국방위산업진흥회 | [국방과 기술](https://kdia.or.kr/kdia/contents/magazine31.do) 호별 표지·목차 | 12 |
+| kai | 한국항공우주산업 | [지속가능경영보고서](https://www.koreaaero.com/KO/Sustainability/ESGReportDownload.aspx) | 4 |
+| frs | 프랑스 전략연구재단 | [OpenAlex 소속 ID](https://openalex.org/I2799419631) | 20 |
+| ict | 이스라엘 대테러연구소 | [OpenAlex 소속 ID](https://openalex.org/I4405271597) | 20 |
+| cicir | 중국 현대국제관계연구원 | [OpenAlex 소속 ID](https://openalex.org/I928283767) | 20 |
+| nsr | 국가보안기술연구소 | [OpenAlex 소속 ID](https://openalex.org/I4387156240) | 20 |
+| gs | 강남세브란스병원 | [OpenAlex 소속 ID](https://openalex.org/I4210144108) | 20 |
+| inpr | 대만 국책연구원 | OpenAlex 영문 소속 문자열 일치 | 5 |
+
+OpenAlex 채널은 저자 소속을 기준으로 수집합니다. 기관의 공식 발간 또는 입장 표명을 의미하지 않습니다. 저자 중 한 명 이상에게 해당 ID가 있는지 다시 확인하고 철회 표시 자료와 미래 발행일을 제외합니다. INPR은 같은 소속 표기에 `Institute for National Policy Research`와 `Taiwan`이 함께 있는 후보만 수집합니다. 동명 기관 오인과 누락 가능성이 있습니다. 이번 검증에서 INPR은 2011년, CICIR은 2024년 자료가 가장 최근이었습니다. 최신 소식은 [INPR 공식 출판 목록](https://www.inpr.org.tw/books?lang=zh-tw) 등 원 출처도 확인하세요.
+
+기존 사용자는 `git pull --ff-only` 후 `python watch.py sync`를 실행합니다. 서버가 실행 중이면 다시 시작합니다. 개별 기관은 `python watch.py sync --source ssipu`로 갱신하고 `python watch.py list --source ssipu`로 조회합니다. JSON의 `channel`과 CLI·RSS의 소속 표기로 수집 경로를 확인할 수 있습니다.
 
 ## 관계 해석
 

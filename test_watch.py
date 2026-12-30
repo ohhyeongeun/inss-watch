@@ -72,3 +72,49 @@ class Tests(unittest.TestCase):
                     self.assertEqual(err.exception.code, 400)
                 finally:
                     server.shutdown()
+
+class PartnerTests(unittest.TestCase):
+    def test_all_connected(self):
+        for org in watch.CAT["organizations"].values():
+            self.assertTrue(org["sources"])
+            self.assertTrue(set(org["sources"]) <= watch.SOURCES.keys())
+
+    def test_affiliations(self):
+        def titles(key, authors):
+            doc = {"results": [{"title": "Study", "id": "https://openalex.org/W1",
+                                "authorships": authors}]}
+            return [r[0] for r in watch.extract(watch.SOURCES[key], json.dumps(doc), "")]
+        name = "Institute for National Policy Research"
+        self.assertEqual(titles("inpr", [{"raw_affiliation_strings": [name, "Taiwan"]}]), [])
+        self.assertEqual(titles("inpr", [{"raw_affiliation_strings": [name + ", Taiwan"]}]), ["Study"])
+        self.assertEqual(titles("inpr", [{"raw_affiliation_strings": ["Neaman " + name + ", Taiwan"]}]), [])
+        authors = [{"institutions": [{"id": "https://openalex.org/I2799419631"}]}]
+        self.assertEqual(titles("frs", authors), ["Study"])
+        self.assertEqual(titles("ict", authors), [])
+
+    def test_kci(self):
+        issue = "/kciportal/landing/journalArticleList.kci?vol_isse_id=VOL123&sere_id=SER000006214"
+        page = f'<ul data-pubi-year="2026"><li><a href="{issue}">v.5</a></li></ul>'
+        paper = '<a class="tit" href="article.kci?arti_id=ART123">Study</a><p class="info">Kim | 2026.07 | v.5</p>'
+        with patch("watch.download", side_effect=[(page.encode(), ""), (paper.encode(), "https://www.kci.go.kr"+issue)]) as mock:
+            key, rows, error = watch.fetch("ssipu")
+            self.assertIsNone(error)
+            self.assertEqual(rows[0][2:], ("Study", "2026-07", "Kim"))
+            self.assertEqual(rows[0][1], "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART123")
+            mock.assert_called_with("https://www.kci.go.kr" + issue)
+
+    def test_publication_lists(self):
+        cases = {
+            "kai": ('<select id="pdf_select"><option value="2026_KAI_보고서.pdf"></option></select>', "2026"),
+            "kdia": ("""<p class="tit"><a onclick="fn_goView('E123')">2026년11월573호</a></p>""", "2026-11"),
+            "knda": ("""<ul class="board_list"><li><a onclick="fnCmdView('1','P07')">Study</a>
+                      <span class="date"><em>2026-04-01</em></span></li></ul>""", "2026-04-01"),
+            "nanet": ('<tr><td class="cell"><a href="https://dl.nanet.go.kr/1">Report</a></td>'
+                      '<td class="data">2026-02-03</td></tr>', "2026-02-03"),
+            "ieas": ('<div class="published">2026-03-10</div><div class="obj_article_summary">'
+                     '<h3 class="title"><a href="/paper">Title</a></h3></div>', "2026-03-10")
+        }
+        for key, (html, date) in cases.items():
+            with self.subTest(key=key):
+                row, = watch.extract(watch.SOURCES[key], html.encode(), "")
+                self.assertEqual(row[2], date)

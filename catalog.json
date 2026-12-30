@@ -148,7 +148,9 @@
       "intelligence": {
         "status": "unassessed"
       },
-      "sources": []
+      "sources": [
+        "inpr"
+      ]
     },
     "faps": {
       "name": "아태평화연구기금회(FAPS)",
@@ -194,7 +196,9 @@
       "intelligence": {
         "status": "unassessed"
       },
-      "sources": []
+      "sources": [
+        "ieas"
+      ]
     },
     "frs": {
       "name": "전략연구재단(FRS)",
@@ -204,7 +208,9 @@
       "intelligence": {
         "status": "unassessed"
       },
-      "sources": []
+      "sources": [
+        "frs"
+      ]
     },
     "siis": {
       "name": "상해국제문제연구원(SIIS)",
@@ -288,7 +294,9 @@
       "intelligence": {
         "status": "unassessed"
       },
-      "sources": []
+      "sources": [
+        "ict"
+      ]
     },
     "iss": {
       "name": "전략연구소(ISS)",
@@ -324,29 +332,35 @@
         "note": "미국 USCC 2023년 연례보고서는 중국 국가안전부의 지휘를 받는다고 평가했다. 학술지에 대한 판단은 포함하지 않는다.",
         "evidence": "https://www.uscc.gov/sites/default/files/2023-11/2023_Annual_Report_to_Congress.pdf#page=543"
       },
-      "sources": []
+      "sources": [
+        "cicir"
+      ]
     },
     "kdia": {
       "name": "한국방위산업진흥회",
       "country": "대한민국",
       "signed": "2026-08-27",
-      "homepage": null,
+      "homepage": "https://kdia.or.kr/kdia/contents/magazine31.do",
       "intelligence": {
         "status": "unassessed"
       },
-      "sources": [],
-      "note": "INSS 링크 대상과 기관명 불일치 가능성으로 URL 생략"
+      "sources": [
+        "kdia"
+      ],
+      "note": "INSS 원본 링크에 기관명 불일치 가능성이 있어 공식 발간물 페이지 사용"
     },
     "kai": {
       "name": "한국항공우주산업",
       "country": "대한민국",
       "signed": "2026-08-20",
-      "homepage": null,
+      "homepage": "https://www.koreaaero.com/KO/Sustainability/ESGReportDownload.aspx",
       "intelligence": {
         "status": "unassessed"
       },
-      "sources": [],
-      "note": "INSS 링크 대상과 기관명 불일치 가능성으로 URL 생략"
+      "sources": [
+        "kai"
+      ],
+      "note": "INSS 원본 링크에 기관명 불일치 가능성이 있어 공식 발간물 페이지 사용"
     },
     "nanet": {
       "name": "국회도서관",
@@ -356,7 +370,9 @@
       "intelligence": {
         "status": "unassessed"
       },
-      "sources": []
+      "sources": [
+        "nanet"
+      ]
     },
     "stepi": {
       "name": "과학기술정책연구원(STEPI)",
@@ -378,7 +394,9 @@
       "intelligence": {
         "status": "unassessed"
       },
-      "sources": []
+      "sources": [
+        "gs"
+      ]
     },
     "jpi": {
       "name": "제주평화연구원(JPI)",
@@ -412,7 +430,9 @@
       "intelligence": {
         "status": "unassessed"
       },
-      "sources": [],
+      "sources": [
+        "nsr"
+      ],
       "note": "INSS 링크 대상과 기관명 불일치 가능성으로 URL 생략"
     },
     "ssipu": {
@@ -423,7 +443,9 @@
       "intelligence": {
         "status": "unassessed"
       },
-      "sources": []
+      "sources": [
+        "ssipu"
+      ]
     },
     "kida": {
       "name": "한국국방연구원(KIDA)",
@@ -457,7 +479,9 @@
       "intelligence": {
         "status": "unassessed"
       },
-      "sources": []
+      "sources": [
+        "knda"
+      ]
     }
   },
   "sources": {
@@ -685,6 +709,93 @@
       "url": "https://api.crossref.org/journals/1016-3271/works?rows=10&sort=published&order=desc&select=DOI,title,published,author",
       "label": "The Korean Journal of Defense Analysis",
       "evidence": "https://www.kida.re.kr/index.do?lang=en"
+    },
+    "frs": {
+      "organization": "frs",
+      "kind": "openalex",
+      "label": "소속 저자 연구물 (OpenAlex)",
+      "url": "https://api.openalex.org/works?filter=institutions.id:I2799419631&sort=publication_date:desc&per_page=20",
+      "institution": "I2799419631",
+      "evidence": "https://openalex.org/I2799419631"
+    },
+    "ict": {
+      "organization": "ict",
+      "kind": "openalex",
+      "label": "소속 저자 연구물 (OpenAlex)",
+      "url": "https://api.openalex.org/works?filter=institutions.id:I4405271597&sort=publication_date:desc&per_page=20",
+      "institution": "I4405271597",
+      "evidence": "https://openalex.org/I4405271597"
+    },
+    "cicir": {
+      "organization": "cicir",
+      "kind": "openalex",
+      "label": "소속 저자 연구물 (OpenAlex)",
+      "url": "https://api.openalex.org/works?filter=institutions.id:I928283767&sort=publication_date:desc&per_page=20",
+      "institution": "I928283767",
+      "evidence": "https://openalex.org/I928283767"
+    },
+    "nsr": {
+      "organization": "nsr",
+      "kind": "openalex",
+      "label": "소속 저자 연구물 (OpenAlex)",
+      "url": "https://api.openalex.org/works?filter=institutions.id:I4387156240&sort=publication_date:desc&per_page=20",
+      "institution": "I4387156240",
+      "evidence": "https://openalex.org/I4387156240"
+    },
+    "gs": {
+      "organization": "gs",
+      "kind": "openalex",
+      "label": "소속 저자 연구물 (OpenAlex)",
+      "url": "https://api.openalex.org/works?filter=institutions.id:I4210144108&sort=publication_date:desc&per_page=20",
+      "institution": "I4210144108",
+      "evidence": "https://openalex.org/I4210144108"
+    },
+    "inpr": {
+      "organization": "inpr",
+      "kind": "openalex",
+      "label": "대만 INPR 소속 표기 연구물 (문자열 일치)",
+      "url": "https://api.openalex.org/works?filter=raw_affiliation_strings.search:%22Institute%20for%20National%20Policy%20Research%22%20AND%20Taiwan&per_page=50&sort=publication_date:desc",
+      "affiliation": "Institute for National Policy Research",
+      "region": "Taiwan",
+      "evidence": "https://www.inpr.org.tw/"
+    },
+    "ssipu": {
+      "organization": "ssipu",
+      "kind": "kci",
+      "label": "평화통일논총",
+      "url": "https://www.kci.go.kr/kciportal/landing/journalHome.kci?sere_id=SER000006214",
+      "evidence": "https://ssipu.ssu.ac.kr/bbs/board.php?bo_table=s5_1"
+    },
+    "ieas": {
+      "organization": "ieas",
+      "kind": "thaijo",
+      "label": "Thai Journal of East Asian Studies",
+      "url": "https://so02.tci-thaijo.org/index.php/easttu/issue/current",
+      "evidence": "https://so02.tci-thaijo.org/index.php/easttu/about"
+    },
+    "kai": {
+      "organization": "kai",
+      "kind": "kai",
+      "label": "지속가능경영보고서",
+      "url": "https://www.koreaaero.com/KO/Sustainability/ESGReportDownload.aspx"
+    },
+    "kdia": {
+      "organization": "kdia",
+      "kind": "kdia",
+      "label": "국방과 기술 표지·목차",
+      "url": "https://kdia.or.kr/kdia/contents/magazine31.do"
+    },
+    "nanet": {
+      "organization": "nanet",
+      "kind": "nanet",
+      "label": "국회도서관 발간자료",
+      "url": "https://www.nanet.go.kr/libintroduce/etc/selectDataPubList.do"
+    },
+    "knda": {
+      "organization": "knda",
+      "kind": "ifans",
+      "label": "외교안보연구소 발간자료",
+      "url": "https://www.ifans.go.kr/knda/ifans/kor/pblct/PblctList.do?menuCl=P07"
     }
   }
 }

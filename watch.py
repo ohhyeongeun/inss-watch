@@ -19,6 +19,8 @@ from bs4 import BeautifulSoup
 import requests
 import feedparser
 
+from partners import latest_issue, publications
+
 CAT = json.loads(Path(__file__).with_name("catalog.json").read_text(encoding="utf8"))
 SOURCES = CAT["sources"]
 
@@ -29,7 +31,9 @@ def clean(value):
 
 def extract(spec, data, base):
     kind = spec["kind"]
-    if kind == "crossref":
+    if kind not in ("inss", "html", "feed", "crossref"):
+        yield from publications(spec, data)
+    elif kind == "crossref":
         for item in json.loads(data)["message"]["items"]:
             parts = item.get("published", {}).get("date-parts", [[]])[0]
             if item.get("title") and item.get("DOI"):
@@ -74,26 +78,36 @@ def fetch(key):
     return result
 
 
+def download(endpoint):
+    headers = {"User-Agent": "inss-watch/1.0 (+https://github.com/ohhyeongeun/inss-watch)"}
+    with requests.get(endpoint, headers=headers, stream=True, timeout=(12, 30)) as r:
+        r.raise_for_status()
+        data = bytearray()
+        for block in r.iter_content(65536):
+            data.extend(block)
+            if len(data) > 8_000_000:
+                raise ValueError("Response exceeds 8 MB")
+        return bytes(data), r.url
+
+
 def request_items(key, endpoint):
     spec = SOURCES[key]
     try:
-        headers = {"User-Agent": "inss-watch/1.0 (+https://github.com/ohhyeongeun/inss-watch)"}
-        with requests.get(endpoint, headers=headers, stream=True, timeout=(12, 30)) as r:
-            r.raise_for_status()
-            data = bytearray()
-            for block in r.iter_content(65536):
-                data.extend(block)
-                if len(data) > 8_000_000:
-                    raise ValueError("Response exceeds 8 MB")
-            items = {}
-            for title, href, published, author in extract(spec, bytes(data), r.url):
-                url = urljoin(r.url, href)
-                parsed = urlsplit(url)
-                if title != "Hello world!" and href and parsed.scheme in ("http", "https") and parsed.hostname and clean(title):
-                    items.setdefault(url, (key, url, clean(title), published, clean(author)))
-            if not items:
-                raise ValueError("No entries found. Check source or parser.")
-            return key, list(items.values()), None
+        if spec["kind"] == "openalex":
+            cutoff = datetime.now(timezone.utc).date().isoformat()
+            endpoint = endpoint.replace("filter=", f"filter=to_publication_date:{cutoff},", 1)
+        data, base = download(endpoint)
+        if spec["kind"] == "kci":
+            data, base = download(latest_issue(data))
+        items = {}
+        for title, href, published, author in extract(spec, data, base):
+            url = urljoin(base, href)
+            parsed = urlsplit(url)
+            if title != "Hello world!" and href and parsed.scheme in ("http", "https") and parsed.hostname and clean(title):
+                items.setdefault(url, (key, url, clean(title), published, clean(author)))
+        if not items:
+            raise ValueError("No entries found. Check source or parser.")
+        return key, list(items.values()), None
     except Exception as exc:
         return key, [], str(exc)[:250]
 
@@ -162,7 +176,14 @@ def query(db, source="", q="", limit=30, offset=0, sort="published"):
     marks = ",".join("?" for _ in keys)
     sql = f"""SELECT * FROM articles WHERE source IN ({marks}) AND matches(title || ' ' || author)
               ORDER BY {order}, source,url LIMIT ? OFFSET ?"""
-    return [dict(r) for r in db.execute(sql, [*keys, limit, offset])]
+    return [dict(r, channel=SOURCES[r["source"]]["label"]) for r in db.execute(sql, [*keys, limit, offset])]
+
+
+def display_source(row):
+    key = row["source"]
+    if SOURCES[key]["kind"] == "openalex":
+        return key + " · " + SOURCES[key]["label"]
+    return key
 
 
 def rss(rows):
@@ -172,7 +193,7 @@ def rss(rows):
         ET.SubElement(channel, k).text = v
     for row in rows:
         item = ET.SubElement(channel, "item")
-        ET.SubElement(item, "title").text = f"[{row['source']}] {row['title']}"
+        ET.SubElement(item, "title").text = f"[{display_source(row)}] {row['title']}"
         ET.SubElement(item, "link").text = row["url"]
         ET.SubElement(item, "guid", isPermaLink="false").text = row["source"] + "|" + row["url"]
         try:
@@ -280,7 +301,7 @@ def main():
             except (ValueError, OverflowError) as exc:
                 cli.error(str(exc))
             print(dumps(rows) if args.json else "\n".join(
-                f"{r['published'] or '날짜 미상'} [{r['source']}] {r['title']}\n  {r['url']}" for r in rows))
+                f"{r['published'] or '날짜 미상'} [{display_source(r)}] {r['title']}\n  {r['url']}" for r in rows))
 
 
 if __name__ == "__main__":
